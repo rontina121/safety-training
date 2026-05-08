@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公司政策與安全管理 — 第一單元 教學儀表板</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --board: #1a2a1a;
+  --board-dark: #111a11;
+  --board-deep: #0a140a;
+  --chalk-white: #f0ede0;
+  --chalk-yellow: #f5e642;
+  --chalk-green: #7dde7d;
+  --chalk-pink: #f5a0a0;
+  --chalk-blue: #88ccff;
+  --chalk-orange: #ffb347;
+  --chalk-purple: #d8a9ff;
+  --panel-bg: rgba(10,18,10,0.92);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--board);
+  color: var(--chalk-white);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.005) 3px, rgba(255,255,255,0.005) 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── 頂部 Banner ── */
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--board-dark);
+  border-bottom: 3px solid var(--chalk-yellow);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  flex-wrap: wrap;
+}
+
+.banner-back {
+  text-decoration: none;
+  color: var(--chalk-yellow);
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: 2px solid var(--chalk-yellow);
+  padding: 4px 14px;
+  border-radius: 20px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.banner-back:hover { background: rgba(245,230,66,0.15); }
+
+.banner-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.banner-unit {
+  margin-left: auto;
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: var(--chalk-green);
+  border: 2px solid var(--chalk-green);
+  padding: 3px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.chalk-line {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--chalk-white) 0px, var(--chalk-white) 8px, transparent 8px, transparent 14px);
+  opacity: 0.25;
+  flex: 1;
+  min-width: 30px;
+}
+
+/* ── 教學重點導覽列 ── */
+.key-point-nav {
+  background: var(--board-deep);
+  border-bottom: 1px solid rgba(240,237,224,0.12);
+  padding: 10px 24px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  position: sticky;
+  top: 60px;
+  z-index: 99;
+  scrollbar-width: thin;
+}
+
+.kp-nav-link {
+  text-decoration: none;
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: rgba(240,237,224,0.6);
+  padding: 5px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(240,237,224,0.2);
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.kp-nav-link:hover { color: var(--chalk-white); border-color: var(--chalk-white); }
+.kp-nav-link.active { color: var(--chalk-yellow); border-color: var(--chalk-yellow); background: rgba(245,230,66,0.1); }
+
+/* ── 主內容 ── */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.unit-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.unit-number {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--chalk-orange);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+
+.unit-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  display: inline-block;
+}
+
+.unit-title::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--chalk-yellow) 0, var(--chalk-yellow) 12px, transparent 12px, transparent 18px);
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+/* ── 教學重點區塊 ── */
+.key-point {
+  background: rgba(0,0,0,0.2);
+  border: 2px solid rgba(240,237,224,0.12);
+  border-radius: 18px;
+  padding: 28px 24px;
+  margin-bottom: 50px;
+  scroll-margin-top: 130px;
+  position: relative;
+}
+
+.kp-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed rgba(240,237,224,0.18);
+}
+
+.kp-badge {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--board-dark);
+  background: var(--chalk-yellow);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(245,230,66,0.3);
+  position: relative;
+}
+.kp-badge::after {
+  content: 'KEY';
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--chalk-pink);
+  color: var(--board-dark);
+  font-family: 'Caveat', cursive;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 8px;
+  letter-spacing: 0.1em;
+}
+
+.kp-title-wrap { flex: 1; }
+.kp-eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: var(--chalk-orange);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.kp-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* ── 區塊小標 ── */
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 14px;
+}
+.section-title .icon { font-size: 1.2rem; }
+.chalk-underline {
+  flex: 1;
+  height: 2px;
+  opacity: 0.4;
+}
+
+.section-title.slides-title { color: var(--chalk-yellow); }
+.slides-title .chalk-underline { background: repeating-linear-gradient(90deg, var(--chalk-yellow) 0, var(--chalk-yellow) 6px, transparent 6px, transparent 10px); }
+
+.section-title.quiz-title { color: var(--chalk-green); }
+.quiz-title .chalk-underline { background: repeating-linear-gradient(90deg, var(--chalk-green) 0, var(--chalk-green) 6px, transparent 6px, transparent 10px); }
+
+.section-title.game-title { color: var(--chalk-purple); }
+.game-title .chalk-underline { background: repeating-linear-gradient(90deg, var(--chalk-purple) 0, var(--chalk-purple) 6px, transparent 6px, transparent 10px); }
+
+.section-title.video-title { color: var(--chalk-orange); }
+.video-title .chalk-underline { background: repeating-linear-gradient(90deg, var(--chalk-orange) 0, var(--chalk-orange) 6px, transparent 6px, transparent 10px); }
+
+/* ── 簡報輪播 ── */
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.carousel-frame {
+  flex: 1;
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  border: 2px solid rgba(240,237,224,0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+.slide-img.active { display: block; }
+
+.carousel-btn {
+  background: rgba(240,237,224,0.12);
+  border: 2px solid rgba(240,237,224,0.35);
+  color: var(--chalk-white);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-btn:hover { background: rgba(240,237,224,0.22); transform: scale(1.05); }
+.carousel-btn:active { transform: scale(0.96); }
+
+.slide-counter {
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: rgba(240,237,224,0.55);
+  letter-spacing: 0.1em;
+}
+
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(240,237,224,0.25);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dot.active { background: var(--chalk-yellow); transform: scale(1.3); }
+
+/* ── 形成性評量 ── */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.quiz-card {
+  background: rgba(0,0,0,0.3);
+  border: 1.5px solid rgba(240,237,224,0.15);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.quiz-q {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: var(--chalk-white);
+  margin-bottom: 12px;
+  line-height: 1.55;
+  font-weight: 600;
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-num {
+  display: inline-block;
+  background: var(--chalk-green);
+  color: var(--board-dark);
+  font-weight: 700;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.quiz-options { list-style: none; }
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  border: 1.5px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.quiz-option:hover { background: rgba(240,237,224,0.08); border-color: rgba(240,237,224,0.2); }
+.quiz-option.correct { background: rgba(125,222,125,0.15); border-color: var(--chalk-green); color: var(--chalk-green); }
+.quiz-option.wrong { background: rgba(245,160,160,0.12); border-color: var(--chalk-pink); color: var(--chalk-pink); text-decoration: line-through; }
+.quiz-option.revealed { border-color: var(--chalk-green); background: rgba(125,222,125,0.1); color: var(--chalk-green); }
+
+.option-label {
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  margin-top: 1px;
+}
+
+.quiz-reveal-btn {
+  margin-top: 10px;
+  background: transparent;
+  border: 1.5px solid rgba(240,237,224,0.3);
+  color: rgba(240,237,224,0.6);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.quiz-reveal-btn:hover { border-color: var(--chalk-green); color: var(--chalk-green); }
+
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  display: none;
+  line-height: 1.5;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: rgba(125,222,125,0.1); border: 1px solid var(--chalk-green); color: var(--chalk-green); }
+.quiz-feedback.wrong-fb { background: rgba(245,160,160,0.1); border: 1px solid var(--chalk-pink); color: var(--chalk-pink); }
+
+/* ── 互動遊戲區（詞卡分類拖曳） ── */
+.game-zone {
+  background: rgba(0,0,0,0.18);
+  border: 1.5px dashed rgba(216,169,255,0.3);
+  border-radius: 10px;
+  padding: 16px 18px 18px;
+  margin-top: 8px;
+}
+
+.game-instruction {
+  font-size: 0.88rem;
+  color: rgba(240,237,224,0.65);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.game-progress {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: var(--chalk-yellow);
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.game-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  border: 1px dashed rgba(240,237,224,0.15);
+}
+
+.game-card {
+  background: rgba(245,230,66,0.1);
+  border: 2px solid var(--chalk-yellow);
+  color: var(--chalk-white);
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: grab;
+  font-size: 0.88rem;
+  user-select: none;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+  line-height: 1.4;
+}
+.game-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(245,230,66,0.25); }
+.game-card:active { cursor: grabbing; }
+.game-card.dragging { opacity: 0.4; }
+.game-card.placed { cursor: default; }
+.game-card.placed.correct { border-color: var(--chalk-green); background: rgba(125,222,125,0.15); }
+.game-card.placed.revealed { border-color: var(--chalk-blue); background: rgba(136,204,255,0.15); opacity: 0.85; }
+
+.game-dropzones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.game-dropzone {
+  background: rgba(0,0,0,0.25);
+  border: 2px dashed rgba(240,237,224,0.22);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 100px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.game-dropzone.drag-over { background: rgba(245,230,66,0.08); border-color: var(--chalk-yellow); }
+.game-dropzone.flash-wrong { animation: flashWrong 0.5s; }
+@keyframes flashWrong {
+  0%,100% { background: rgba(0,0,0,0.25); border-color: rgba(240,237,224,0.22); }
+  50% { background: rgba(245,160,160,0.18); border-color: var(--chalk-pink); }
+}
+
+.zone-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--chalk-blue);
+  margin-bottom: 8px;
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dashed rgba(136,204,255,0.3);
+}
+
+.zone-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.game-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.game-action-btn {
+  background: transparent;
+  border: 1.5px solid rgba(240,237,224,0.3);
+  color: rgba(240,237,224,0.7);
+  padding: 5px 14px;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: all 0.15s;
+}
+.game-action-btn:hover { border-color: var(--chalk-purple); color: var(--chalk-purple); }
+
+.game-complete-msg {
+  display: none;
+  text-align: center;
+  margin-top: 10px;
+  padding: 9px;
+  background: rgba(125,222,125,0.1);
+  border: 1px solid var(--chalk-green);
+  border-radius: 8px;
+  color: var(--chalk-green);
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+}
+.game-complete-msg.show { display: block; }
+
+/* ── 影片佔位 ── */
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0a0a0a;
+  border-radius: 8px;
+  border: 2px dashed rgba(255,179,71,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 6px;
+}
+
+.video-placeholder-icon {
+  font-size: 3.4rem;
+  opacity: 0.5;
+  margin-bottom: 8px;
+}
+.video-placeholder-text {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: var(--chalk-orange);
+  opacity: 0.75;
+  text-align: center;
+}
+.video-placeholder-sub {
+  font-size: 0.82rem;
+  color: rgba(240,237,224,0.4);
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* ── 左側畫筆面板 ── */
+.panel-left {
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+}
+
+.panel-toggle {
+  background: var(--panel-bg);
+  border: 2px solid rgba(240,237,224,0.25);
+  color: var(--chalk-white);
+  padding: 10px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transition: background 0.2s;
+}
+.panel-toggle:hover { background: rgba(30,40,30,0.95); }
+
+.panel-body {
+  background: var(--panel-bg);
+  border: 2px solid rgba(240,237,224,0.25);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s;
+}
+.panel-body.open { max-height: 500px; padding: 14px 10px; }
+
+.panel-label {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: rgba(240,237,224,0.5);
+  letter-spacing: 0.05em;
+}
+
+.brush-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.brush-btn:hover { transform: scale(1.15); }
+.brush-btn.active { border-color: var(--chalk-white) !important; box-shadow: 0 0 8px rgba(240,237,224,0.4); }
+
+.brush-size-slider {
+  -webkit-appearance: none;
+  width: 4px;
+  height: 80px;
+  background: rgba(240,237,224,0.2);
+  border-radius: 2px;
+  outline: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+.brush-size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--chalk-white);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tool-btn-sm {
+  background: rgba(240,237,224,0.08);
+  border: 1.5px solid rgba(240,237,224,0.2);
+  color: var(--chalk-white);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.15s;
+  white-space: nowrap;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.tool-btn-sm:hover { background: rgba(240,237,224,0.16); }
+
+#draw-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  cursor: crosshair;
+}
+#draw-canvas.drawing-mode { pointer-events: all; }
+
+/* ── 右側工具面板 ── */
+.panel-right {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-card {
+  background: var(--panel-bg);
+  border: 2px solid rgba(240,237,224,0.25);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  width: 60px;
+  transition: width 0.35s ease;
+}
+.tool-card.open { width: 220px; }
+
+.tool-card-header {
+  padding: 10px;
+  font-size: 1.3rem;
+  color: var(--chalk-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.tool-card-header:hover { background: rgba(30,40,30,0.95); }
+
+.tool-card-title {
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--chalk-yellow);
+  letter-spacing: 0.05em;
+}
+
+.tool-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  transition: max-height 0.35s ease, padding 0.3s;
+}
+.tool-card.open .tool-card-body { max-height: 500px; padding: 12px 10px; }
+
+/* 抽籤模式切換 */
+.lottery-mode-tabs {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+}
+.mode-tab {
+  flex: 1;
+  background: rgba(240,237,224,0.06);
+  border: 1px solid rgba(240,237,224,0.18);
+  color: rgba(240,237,224,0.6);
+  padding: 4px 0;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: all 0.15s;
+}
+.mode-tab.active {
+  background: rgba(245,230,66,0.15);
+  border-color: var(--chalk-yellow);
+  color: var(--chalk-yellow);
+}
+.lottery-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+.lottery-range-inputs input {
+  width: 56px;
+  background: rgba(240,237,224,0.07);
+  border: 1.5px solid rgba(240,237,224,0.2);
+  color: var(--chalk-white);
+  padding: 4px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-family: 'Noto Sans TC', sans-serif;
+  outline: none;
+}
+.lottery-range-inputs input:focus { border-color: var(--chalk-yellow); }
+.lottery-range-inputs span {
+  font-family: 'Caveat', cursive;
+  color: rgba(240,237,224,0.7);
+  font-size: 0.95rem;
+}
+
+.lottery-display {
+  font-family: 'Caveat', cursive;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--chalk-yellow);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  letter-spacing: 0.05em;
+  text-align: center;
+  word-break: break-all;
+  padding: 0 4px;
+}
+
+.lottery-input {
+  background: rgba(240,237,224,0.07);
+  border: 1.5px solid rgba(240,237,224,0.2);
+  color: var(--chalk-white);
+  padding: 6px 10px;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 0.82rem;
+  font-family: 'Noto Sans TC', sans-serif;
+  text-align: center;
+  outline: none;
+}
+.lottery-input:focus { border-color: var(--chalk-yellow); }
+
+.draw-btn {
+  background: var(--chalk-yellow);
+  color: var(--board-dark);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+  width: 100%;
+}
+.draw-btn:hover { transform: scale(1.04); }
+.draw-btn:active { transform: scale(0.97); }
+
+.timer-display {
+  font-family: 'Caveat', cursive;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  letter-spacing: 0.05em;
+  text-align: center;
+  min-width: 120px;
+}
+.timer-display.warning { color: var(--chalk-pink); animation: blink 0.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.timer-controls {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.timer-btn {
+  flex: 1;
+  background: rgba(240,237,224,0.08);
+  border: 1.5px solid rgba(240,237,224,0.2);
+  color: var(--chalk-white);
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.timer-btn:hover { background: rgba(240,237,224,0.16); }
+
+.timer-presets {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.preset-btn {
+  background: rgba(240,237,224,0.06);
+  border: 1px solid rgba(240,237,224,0.15);
+  color: rgba(240,237,224,0.7);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.preset-btn:hover { background: rgba(240,237,224,0.14); color: var(--chalk-white); }
+
+.chalk-dust {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99;
+  border-radius: 50%;
+  animation: dustFly 0.8s ease-out forwards;
+}
+@keyframes dustFly {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3) translateY(-20px); }
+}
+
+@media (max-width: 900px) {
+  .panel-right, .panel-left { display: none; }
+  .quiz-grid { grid-template-columns: 1fr; }
+  .key-point-nav { top: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Banner -->
+<header class="banner">
+  <a href="index.html" class="banner-back">← 教育訓練資料庫</a>
+  <div class="chalk-line"></div>
+  <span class="banner-title">公司政策與安全管理</span>
+  <div class="chalk-line"></div>
+  <span class="banner-unit">第一單元</span>
+</header>
+
+<!-- 重點導覽 -->
+<nav class="key-point-nav" id="kp-nav">
+  <a href="#kp-1" class="kp-nav-link">① 安全文化基石</a>
+  <a href="#kp-2" class="kp-nav-link">② SMS 架構與風險管理</a>
+  <a href="#kp-3" class="kp-nav-link">③ 核心營運流程與績效</a>
+  <a href="#kp-4" class="kp-nav-link">④ 114-117 策略行動方案</a>
+</nav>
+
+<!-- 畫布 overlay -->
+<canvas id="draw-canvas"></canvas>
+
+<!-- 左側畫筆面板 -->
+<div class="panel-left">
+  <button class="panel-toggle" id="brush-toggle" title="畫筆工具">🖊️</button>
+  <div class="panel-body" id="brush-panel">
+    <span class="panel-label">畫筆</span>
+    <button class="brush-btn active" style="background:#f0ede0;" data-color="#f0ede0" title="白色"></button>
+    <button class="brush-btn" style="background:#f5e642;" data-color="#f5e642" title="黃色"></button>
+    <button class="brush-btn" style="background:#7dde7d;" data-color="#7dde7d" title="綠色"></button>
+    <button class="brush-btn" style="background:#f5a0a0;" data-color="#f5a0a0" title="粉紅"></button>
+    <button class="brush-btn" style="background:#88ccff;" data-color="#88ccff" title="天藍"></button>
+    <button class="brush-btn" style="background:#ffb347;" data-color="#ffb347" title="橙色"></button>
+    <input type="range" class="brush-size-slider" id="brush-size" min="2" max="24" value="4" orient="vertical">
+    <button class="tool-btn-sm" id="eraser-btn">橡皮</button>
+    <button class="tool-btn-sm" id="clear-btn">清除</button>
+  </div>
+</div>
+
+<!-- 右側工具面板 -->
+<div class="panel-right">
+  <div class="tool-card" id="lottery-card">
+    <div class="tool-card-header" title="抽籤">🎲</div>
+    <div class="tool-card-body">
+      <span class="tool-card-title">抽籤</span>
+      <div class="lottery-display" id="lottery-result">？</div>
+      <div class="lottery-mode-tabs">
+        <button class="mode-tab active" data-mode="names">名單</button>
+        <button class="mode-tab" data-mode="range">座號</button>
+      </div>
+      <input class="lottery-input" id="lottery-input" type="text" placeholder="逗號分隔" value="學員1,學員2,學員3,學員4,學員5">
+      <div class="lottery-range-inputs" id="lottery-range" style="display:none;">
+        <input type="number" id="range-from" value="1" min="1">
+        <span>~</span>
+        <input type="number" id="range-to" value="20" min="1">
+        <span>號</span>
+      </div>
+      <button class="draw-btn" id="lottery-btn">開始抽籤</button>
+    </div>
+  </div>
+  <div class="tool-card" id="timer-card">
+    <div class="tool-card-header" title="計時器">⏱</div>
+    <div class="tool-card-body">
+      <span class="tool-card-title">計時器</span>
+      <div class="timer-display" id="timer-display">05:00</div>
+      <div class="timer-presets">
+        <button class="preset-btn" data-sec="60">1分</button>
+        <button class="preset-btn" data-sec="180">3分</button>
+        <button class="preset-btn" data-sec="300">5分</button>
+        <button class="preset-btn" data-sec="600">10分</button>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="timer-start">▶</button>
+        <button class="timer-btn" id="timer-pause">⏸</button>
+        <button class="timer-btn" id="timer-reset">↺</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="main-content">
+
+  <div class="unit-header">
+    <div class="unit-number">UNIT 01</div>
+    <div class="unit-title">公司政策與安全管理</div>
+  </div>
+
+  <!-- ═════════════ 教學重點 1 ═════════════ -->
+  <section class="key-point" id="kp-1">
+    <div class="kp-header">
+      <div class="kp-badge">1</div>
+      <div class="kp-title-wrap">
+        <div class="kp-eyebrow">KEY POINT 01</div>
+        <div class="kp-title">安全文化基石｜公正文化與報告文化</div>
+      </div>
+    </div>
+
+    <div class="section-title slides-title"><span class="icon">📋</span>教學簡報<div class="chalk-underline"></div></div>
+    <div class="carousel" data-carousel="1">
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev-btn">◀</button>
+        <div class="carousel-frame">
+          <img class="slide-img active" src="slides_images_unit01/slide_001.jpg" alt="Slide 1">
+          <img class="slide-img" src="slides_images_unit01/slide_002.jpg" alt="Slide 2">
+          <img class="slide-img" src="slides_images_unit01/slide_003.jpg" alt="Slide 3">
+          <img class="slide-img" src="slides_images_unit01/slide_004.jpg" alt="Slide 4">
+        </div>
+        <button class="carousel-btn next-btn">▶</button>
+      </div>
+      <div class="slide-counter">第 1 張 / 共 4 張</div>
+      <div class="slide-dots"></div>
+    </div>
+
+    <div class="section-title game-title"><span class="icon">🎯</span>互動遊戲：公正文化疏失分類<div class="chalk-underline"></div></div>
+    <div class="game-zone">
+      <div class="game-instruction">將下方 6 張情境詞卡，拖曳到對應的「公正文化」三大類別中。配對錯誤時詞卡會回到下方詞庫。</div>
+      <div class="game-progress">已完成 <span class="game-score">0</span> / <span class="game-total">6</span></div>
+      <div class="game-pool">
+        <div class="game-card" draggable="true" data-cat="A">因號誌系統突然失靈未及時反應</div>
+        <div class="game-card" draggable="true" data-cat="B">SOP 未更新導致操作不當</div>
+        <div class="game-card" draggable="true" data-cat="C">為趕點刻意超速行駛</div>
+        <div class="game-card" draggable="true" data-cat="A">設備故障警示不明且不可預期</div>
+        <div class="game-card" draggable="true" data-cat="B">教育訓練不足導致誤判</div>
+        <div class="game-card" draggable="true" data-cat="C">明知故犯關閉 ATP 系統</div>
+      </div>
+      <div class="game-dropzones">
+        <div class="game-dropzone" data-cat="A">
+          <div class="zone-title">可免究責的疏失</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="B">
+          <div class="zone-title">系統因素導致</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="C">
+          <div class="zone-title">蓄意的違規</div>
+          <div class="zone-slots"></div>
+        </div>
+      </div>
+      <div class="game-actions">
+        <button class="game-action-btn game-reveal-btn">顯示答案</button>
+        <button class="game-action-btn game-reset-btn">重置</button>
+      </div>
+      <div class="game-complete-msg">🎉 全部配對完成！</div>
+    </div>
+
+    <div class="section-title quiz-title"><span class="icon">✏️</span>形成性評量<div class="chalk-underline"></div></div>
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">1</span>臺鐵《安全憲章》中明定，在任何存有疑慮的情況下應以何者為最優先考量？</div>
+        <ul class="quiz-options" data-answer="C">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>列車準點率</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>設備運轉效率</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>旅客生命安全</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>公司營運獲利</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">2</span>「公正文化」(Just Culture) 將員工人為疏失區分為哪三類？</div>
+        <ul class="quiz-options" data-answer="B">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>嚴重、輕微、可忽略</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>可免究責的疏失、系統因素導致的疏失或違規、蓄意的違規</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>故意、過失、無責</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>新人、資深、主管</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">3</span>「報告文化」(Reporting Culture) 鼓勵員工主動提報下列何者？</div>
+        <ul class="quiz-options" data-answer="C">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>同事的個人錯誤</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>主管交辦事項</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>自身疏失與虛驚事件 (near-miss)</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>客戶滿意度回饋</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═════════════ 教學重點 2 ═════════════ -->
+  <section class="key-point" id="kp-2">
+    <div class="kp-header">
+      <div class="kp-badge">2</div>
+      <div class="kp-title-wrap">
+        <div class="kp-eyebrow">KEY POINT 02</div>
+        <div class="kp-title">SMS 架構與風險管理｜PDCA 循環、ALARP 原則</div>
+      </div>
+    </div>
+
+    <div class="section-title slides-title"><span class="icon">📋</span>教學簡報<div class="chalk-underline"></div></div>
+    <div class="carousel" data-carousel="2">
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev-btn">◀</button>
+        <div class="carousel-frame">
+          <img class="slide-img active" src="slides_images_unit01/slide_005.jpg" alt="Slide 5">
+          <img class="slide-img" src="slides_images_unit01/slide_006.jpg" alt="Slide 6">
+        </div>
+        <button class="carousel-btn next-btn">▶</button>
+      </div>
+      <div class="slide-counter">第 1 張 / 共 2 張</div>
+      <div class="slide-dots"></div>
+    </div>
+
+    <div class="section-title game-title"><span class="icon">🎯</span>互動遊戲：PDCA 階段歸類<div class="chalk-underline"></div></div>
+    <div class="game-zone">
+      <div class="game-instruction">將下方 8 張安全管理活動詞卡，拖曳到 PDCA 四個對應階段。錯誤時詞卡會回到詞庫。</div>
+      <div class="game-progress">已完成 <span class="game-score">0</span> / <span class="game-total">8</span></div>
+      <div class="game-pool">
+        <div class="game-card" draggable="true" data-cat="P">制定年度安全目標</div>
+        <div class="game-card" draggable="true" data-cat="D">執行員工安全教育訓練</div>
+        <div class="game-card" draggable="true" data-cat="C">進行內部安全稽核</div>
+        <div class="game-card" draggable="true" data-cat="A">修訂作業程序與規範</div>
+        <div class="game-card" draggable="true" data-cat="P">識別風險並制定對策</div>
+        <div class="game-card" draggable="true" data-cat="D">落實標準作業流程</div>
+        <div class="game-card" draggable="true" data-cat="C">分析事故統計數據</div>
+        <div class="game-card" draggable="true" data-cat="A">持續優化 SMS 系統</div>
+      </div>
+      <div class="game-dropzones">
+        <div class="game-dropzone" data-cat="P">
+          <div class="zone-title">P 規劃 (Plan)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="D">
+          <div class="zone-title">D 執行 (Do)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="C">
+          <div class="zone-title">C 檢討 (Check)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="A">
+          <div class="zone-title">A 改善 (Act)</div>
+          <div class="zone-slots"></div>
+        </div>
+      </div>
+      <div class="game-actions">
+        <button class="game-action-btn game-reveal-btn">顯示答案</button>
+        <button class="game-action-btn game-reset-btn">重置</button>
+      </div>
+      <div class="game-complete-msg">🎉 全部配對完成！</div>
+    </div>
+
+    <div class="section-title quiz-title"><span class="icon">✏️</span>形成性評量<div class="chalk-underline"></div></div>
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">1</span>臺鐵 SMS 的動態核心是哪一個循環框架？</div>
+        <ul class="quiz-options" data-answer="A">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>PDCA（規劃-執行-檢討-改善）</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>OKR 目標關鍵結果</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>Six Sigma（六標準差）</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>SWOT 分析</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">2</span>在 ALARP 風險處置分級中，哪一個等級代表「不容存在之風險」？</div>
+        <ul class="quiz-options" data-answer="A">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>R1</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>R2</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>R3</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>R4</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">3</span>SMIS（安全管理資訊系統）在 SMS 中扮演什麼角色？</div>
+        <ul class="quiz-options" data-answer="B">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>員工人事與出勤管理系統</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>整合 12 項組成要項數據與流程的數位神經中樞</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>對外公關與媒體聯絡平台</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>列車運行控制中心</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═════════════ 教學重點 3 ═════════════ -->
+  <section class="key-point" id="kp-3">
+    <div class="kp-header">
+      <div class="kp-badge">3</div>
+      <div class="kp-title-wrap">
+        <div class="kp-eyebrow">KEY POINT 03</div>
+        <div class="kp-title">核心營運流程與績效｜MOC、魚骨圖、SPIs</div>
+      </div>
+    </div>
+
+    <div class="section-title slides-title"><span class="icon">📋</span>教學簡報<div class="chalk-underline"></div></div>
+    <div class="carousel" data-carousel="3">
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev-btn">◀</button>
+        <div class="carousel-frame">
+          <img class="slide-img active" src="slides_images_unit01/slide_007.jpg" alt="Slide 7">
+          <img class="slide-img" src="slides_images_unit01/slide_008.jpg" alt="Slide 8">
+          <img class="slide-img" src="slides_images_unit01/slide_009.jpg" alt="Slide 9">
+        </div>
+        <button class="carousel-btn next-btn">▶</button>
+      </div>
+      <div class="slide-counter">第 1 張 / 共 3 張</div>
+      <div class="slide-dots"></div>
+    </div>
+
+    <div class="section-title game-title"><span class="icon">🎯</span>互動遊戲：魚骨圖六面向歸因<div class="chalk-underline"></div></div>
+    <div class="game-zone">
+      <div class="game-instruction">將下方 6 張事故根因情境卡，拖曳到魚骨圖的六大面向（4M2E）對應分類中。</div>
+      <div class="game-progress">已完成 <span class="game-score">0</span> / <span class="game-total">6</span></div>
+      <div class="game-pool">
+        <div class="game-card" draggable="true" data-cat="MAN">駕駛訓練時數不足</div>
+        <div class="game-card" draggable="true" data-cat="METHOD">SOP 文件版本錯亂</div>
+        <div class="game-card" draggable="true" data-cat="MACHINE">ATP 號誌設備老舊故障</div>
+        <div class="game-card" draggable="true" data-cat="MATERIAL">軌道扣件規格不符</div>
+        <div class="game-card" draggable="true" data-cat="ENV">路段濃霧能見度不足</div>
+        <div class="game-card" draggable="true" data-cat="MGMT">督導機制流於形式</div>
+      </div>
+      <div class="game-dropzones">
+        <div class="game-dropzone" data-cat="MAN">
+          <div class="zone-title">人員 (Man)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="METHOD">
+          <div class="zone-title">程序 (Method)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="MACHINE">
+          <div class="zone-title">設備 (Machine)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="MATERIAL">
+          <div class="zone-title">材料 (Material)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="ENV">
+          <div class="zone-title">環境 (Environment)</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="MGMT">
+          <div class="zone-title">管理 (Management)</div>
+          <div class="zone-slots"></div>
+        </div>
+      </div>
+      <div class="game-actions">
+        <button class="game-action-btn game-reveal-btn">顯示答案</button>
+        <button class="game-action-btn game-reset-btn">重置</button>
+      </div>
+      <div class="game-complete-msg">🎉 全部配對完成！</div>
+    </div>
+
+    <div class="section-title quiz-title"><span class="icon">✏️</span>形成性評量<div class="chalk-underline"></div></div>
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">1</span>變革管理 (MOC) 將變革依風險程度分為幾個等級？</div>
+        <ul class="quiz-options" data-answer="B">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>2 級（高風險、低風險）</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>3 級（CL1、CL2、CL3）</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>4 級（R1～R4）</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>5 級</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">2</span>以「魚骨圖」分析事故根本原因時，是從哪六個面向系統性檢視？</div>
+        <ul class="quiz-options" data-answer="B">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>政治、經濟、社會、技術、環境、法律</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>人員、程序、設備、材料、環境、管理</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>計畫、執行、檢討、改善、追蹤、結案</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>速度、安全、品質、成本、效率、服務</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">3</span>下列何者屬於具前瞻性的「領先指標」(Leading Indicator)？</div>
+        <ul class="quiz-options" data-answer="C">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>重大行車事故發生率</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>旅客死亡率</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>虛驚事件通報率</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>一般行車事故件數</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═════════════ 教學重點 4 ═════════════ -->
+  <section class="key-point" id="kp-4">
+    <div class="kp-header">
+      <div class="kp-badge">4</div>
+      <div class="kp-title-wrap">
+        <div class="kp-eyebrow">KEY POINT 04</div>
+        <div class="kp-title">114-117 策略行動方案｜六大支柱與新標竿</div>
+      </div>
+    </div>
+
+    <div class="section-title slides-title"><span class="icon">📋</span>教學簡報<div class="chalk-underline"></div></div>
+    <div class="carousel" data-carousel="4">
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev-btn">◀</button>
+        <div class="carousel-frame">
+          <img class="slide-img active" src="slides_images_unit01/slide_010.jpg" alt="Slide 10">
+          <img class="slide-img" src="slides_images_unit01/slide_011.jpg" alt="Slide 11">
+          <img class="slide-img" src="slides_images_unit01/slide_012.jpg" alt="Slide 12">
+          <img class="slide-img" src="slides_images_unit01/slide_013.jpg" alt="Slide 13">
+        </div>
+        <button class="carousel-btn next-btn">▶</button>
+      </div>
+      <div class="slide-counter">第 1 張 / 共 4 張</div>
+      <div class="slide-dots"></div>
+    </div>
+
+    <div class="section-title game-title"><span class="icon">🎯</span>互動遊戲：114-117 六大支柱對應<div class="chalk-underline"></div></div>
+    <div class="game-zone">
+      <div class="game-instruction">將下方 6 張行動方案，拖曳到 114-117 策略對應的支柱中。</div>
+      <div class="game-progress">已完成 <span class="game-score">0</span> / <span class="game-total">6</span></div>
+      <div class="game-pool">
+        <div class="game-card" draggable="true" data-cat="P1">駕駛模擬器訓練擴大實施</div>
+        <div class="game-card" draggable="true" data-cat="P2">強化 SMS 內稽外稽機制</div>
+        <div class="game-card" draggable="true" data-cat="P3">鐵路橋梁與邊坡補強工程</div>
+        <div class="game-card" draggable="true" data-cat="P4">EMU500 客車機電翻新</div>
+        <div class="game-card" draggable="true" data-cat="P5">EMU500 ATP 系統更新</div>
+        <div class="game-card" draggable="true" data-cat="P6">AI 輔助行車安全監控</div>
+      </div>
+      <div class="game-dropzones">
+        <div class="game-dropzone" data-cat="P1">
+          <div class="zone-title">支柱 1 降低人員失誤</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="P2">
+          <div class="zone-title">支柱 2 強化系統管理</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="P3">
+          <div class="zone-title">支柱 3 消除不安全環境</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="P4">
+          <div class="zone-title">支柱 4 老舊車隊更新</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="P5">
+          <div class="zone-title">支柱 5 行車控制更新</div>
+          <div class="zone-slots"></div>
+        </div>
+        <div class="game-dropzone" data-cat="P6">
+          <div class="zone-title">支柱 6 發展智慧鐵道</div>
+          <div class="zone-slots"></div>
+        </div>
+      </div>
+      <div class="game-actions">
+        <button class="game-action-btn game-reveal-btn">顯示答案</button>
+        <button class="game-action-btn game-reset-btn">重置</button>
+      </div>
+      <div class="game-complete-msg">🎉 全部配對完成！</div>
+    </div>
+
+    <div class="section-title quiz-title"><span class="icon">✏️</span>形成性評量<div class="chalk-underline"></div></div>
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">1</span>針對 113 年「人為疏失」根本痛點，114-117 策略對應的支柱是哪一個？</div>
+        <ul class="quiz-options" data-answer="A">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>支柱 1：降低人員失誤率</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>支柱 3：消除不安全環境</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>支柱 5：行車控制更新</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>支柱 6：發展智慧鐵道</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">2</span>對於「老舊車隊與機電系統可靠度低」問題，主要策略對策是？</div>
+        <ul class="quiz-options" data-answer="B">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>縮減班次以降低使用</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>整體購置及汰換車輛、更新 PP 客車機電與 EMU500 ATP</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>提高票價支應</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>暫停所有車輛維護</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-q"><span class="quiz-num">3</span>114 年度（2025）臺鐵設定「重大行車事故」的目標件數為幾件？</div>
+        <ul class="quiz-options" data-answer="A">
+          <li class="quiz-option" data-opt="A"><span class="option-label">A</span>0 件</li>
+          <li class="quiz-option" data-opt="B"><span class="option-label">B</span>1 件</li>
+          <li class="quiz-option" data-opt="C"><span class="option-label">C</span>2 件</li>
+          <li class="quiz-option" data-opt="D"><span class="option-label">D</span>5 件</li>
+        </ul>
+        <div class="quiz-feedback"></div>
+        <button class="quiz-reveal-btn">顯示解答</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═════════════ 單元影片總覽 ═════════════ -->
+  <section class="key-point" id="unit-video">
+    <div class="section-title video-title"><span class="icon">🎬</span>單元影片總覽<div class="chalk-underline"></div></div>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/R28PXIgpguo?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ═══ 多輪播 ═══
+document.querySelectorAll('.carousel').forEach(carousel => {
+  const slides = carousel.querySelectorAll('.slide-img');
+  const total = slides.length;
+  const counter = carousel.querySelector('.slide-counter');
+  const dotsBox = carousel.querySelector('.slide-dots');
+  let cur = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+  }
+
+  function go(idx){
+    slides[cur].classList.remove('active');
+    dotsBox.children[cur].classList.remove('active');
+    cur = (idx+total)%total;
+    slides[cur].classList.add('active');
+    dotsBox.children[cur].classList.add('active');
+    counter.textContent = `第 ${cur+1} 張 / 共 ${total} 張`;
+  }
+
+  carousel.querySelector('.prev-btn').addEventListener('click', () => go(cur-1));
+  carousel.querySelector('.next-btn').addEventListener('click', () => go(cur+1));
+});
+
+// ═══ 評量 ═══
+const feedbackText = {
+  // KP1
+  'kp-1-1-correct': '✓ 正確！臺鐵《安全憲章》明定「在任何存有疑慮的情況下，以旅客的生命安全為最優先考量」。',
+  'kp-1-1-wrong': '✗ 不正確。《安全憲章》六大原則最後一項即「旅客生命優先」。',
+  'kp-1-2-correct': '✓ 正確！公正文化將疏失系統性區分為三類，目的是針對非蓄意錯誤提供諮詢/訓練而非懲罰。',
+  'kp-1-2-wrong': '✗ 不正確。公正文化區分為「可免究責的疏失」、「系統因素導致的疏失或違規」、「蓄意的違規」。',
+  'kp-1-3-correct': '✓ 正確！報告文化的核心是員工自願提報自身疏失與虛驚事件，蒐集「免費教訓」。',
+  'kp-1-3-wrong': '✗ 不正確。報告文化重點為員工主動提報自身疏失與 near-miss（虛驚事件）。'
+};
+
+// 通用評量處理
+document.querySelectorAll('.quiz-card').forEach((card, idx) => {
+  // 找出此 card 所屬的 KP
+  const kp = card.closest('.key-point').id;
+  const ul = card.querySelector('.quiz-options');
+  const reveal = card.querySelector('.quiz-reveal-btn');
+  const fb = card.querySelector('.quiz-feedback');
+  const answer = ul.dataset.answer;
+
+  // 評量 ID（用於 feedback 對照）— 這裡直接用 kp 編號 + 題號
+  const cards = card.parentElement.querySelectorAll('.quiz-card');
+  const qIdx = Array.from(cards).indexOf(card) + 1;
+  const fbKey = `${kp}-${qIdx}`;
+
+  ul.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(ul.dataset.answered) return;
+      ul.dataset.answered = '1';
+      const chosen = opt.dataset.opt;
+      const correct = chosen === answer;
+
+      ul.querySelectorAll('.quiz-option').forEach(o => {
+        if(o.dataset.opt === answer) o.classList.add('correct');
+        else if(o.dataset.opt === chosen) o.classList.add('wrong');
+      });
+
+      const correctMsg = feedbackText[`${fbKey}-correct`] || `✓ 正確！本題正解為 ${answer}。`;
+      const wrongMsg = feedbackText[`${fbKey}-wrong`] || `✗ 不正確。正解為 ${answer}。`;
+      fb.textContent = correct ? correctMsg : wrongMsg;
+      fb.className = 'quiz-feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+    });
+  });
+
+  reveal.addEventListener('click', () => {
+    if(ul.dataset.answered) return;
+    ul.dataset.answered = '1';
+    ul.querySelectorAll('.quiz-option').forEach(o => {
+      if(o.dataset.opt === answer) o.classList.add('revealed');
+    });
+    const msg = feedbackText[`${fbKey}-correct`] || `本題正解為選項 ${answer}。`;
+    fb.textContent = msg;
+    fb.className = 'quiz-feedback show correct-fb';
+  });
+});
+
+// ═══ 詞卡分類拖曳遊戲 ═══
+document.querySelectorAll('.game-zone').forEach(zone => {
+  const cards = zone.querySelectorAll('.game-card');
+  const dropzones = zone.querySelectorAll('.game-dropzone');
+  const pool = zone.querySelector('.game-pool');
+  const scoreEl = zone.querySelector('.game-score');
+  const completeMsg = zone.querySelector('.game-complete-msg');
+  const total = cards.length;
+  let placed = 0;
+  let dragged = null;
+
+  cards.forEach(card => {
+    card.addEventListener('dragstart', e => {
+      if(card.classList.contains('placed')) { e.preventDefault(); return; }
+      dragged = card;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      // Firefox 需要 setData 才會觸發 drag
+      try { e.dataTransfer.setData('text/plain', ''); } catch(_) {}
+    });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+  });
+
+  dropzones.forEach(dz => {
+    dz.addEventListener('dragover', e => {
+      e.preventDefault();
+      dz.classList.add('drag-over');
+    });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag-over');
+      if(!dragged) return;
+      if(dragged.dataset.cat === dz.dataset.cat){
+        dz.querySelector('.zone-slots').appendChild(dragged);
+        dragged.classList.add('placed','correct');
+        dragged.draggable = false;
+        placed++;
+        scoreEl.textContent = placed;
+        if(placed === total) completeMsg.classList.add('show');
+      } else {
+        dz.classList.add('flash-wrong');
+        setTimeout(() => dz.classList.remove('flash-wrong'), 500);
+      }
+      dragged = null;
+    });
+  });
+
+  zone.querySelector('.game-reset-btn').addEventListener('click', () => {
+    cards.forEach(c => {
+      c.classList.remove('placed','correct','revealed');
+      c.draggable = true;
+      pool.appendChild(c);
+    });
+    placed = 0;
+    scoreEl.textContent = 0;
+    completeMsg.classList.remove('show');
+  });
+
+  zone.querySelector('.game-reveal-btn').addEventListener('click', () => {
+    cards.forEach(c => {
+      if(c.classList.contains('placed')) return;
+      const dz = zone.querySelector(`.game-dropzone[data-cat="${c.dataset.cat}"]`);
+      if(dz){
+        dz.querySelector('.zone-slots').appendChild(c);
+        c.classList.add('placed','revealed');
+        c.draggable = false;
+      }
+    });
+    completeMsg.classList.add('show');
+  });
+});
+
+// ═══ 計時器 ═══
+(function(){
+  const display = document.getElementById('timer-display');
+  let totalSec = 300, remaining = 300, interval = null, running = false;
+
+  function fmt(s){
+    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }
+  function tick(){
+    if(remaining <= 0){
+      clearInterval(interval); running = false;
+      display.textContent = '00:00';
+      display.classList.add('warning');
+      return;
+    }
+    remaining--;
+    display.textContent = fmt(remaining);
+    display.classList.toggle('warning', remaining <= 10);
+  }
+  document.getElementById('timer-start').addEventListener('click', () => {
+    if(running) return;
+    running = true; display.classList.remove('warning');
+    interval = setInterval(tick, 1000);
+  });
+  document.getElementById('timer-pause').addEventListener('click', () => {
+    clearInterval(interval); running = false;
+  });
+  document.getElementById('timer-reset').addEventListener('click', () => {
+    clearInterval(interval); running = false;
+    remaining = totalSec;
+    display.textContent = fmt(remaining);
+    display.classList.remove('warning');
+  });
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clearInterval(interval); running = false;
+      totalSec = parseInt(btn.dataset.sec);
+      remaining = totalSec;
+      display.textContent = fmt(remaining);
+      display.classList.remove('warning');
+    });
+  });
+})();
+
+// ═══ 抽籤 ═══
+(function(){
+  const result = document.getElementById('lottery-result');
+  const input = document.getElementById('lottery-input');
+  const rangeWrap = document.getElementById('lottery-range');
+  const fromIn = document.getElementById('range-from');
+  const toIn = document.getElementById('range-to');
+  let spinning = false;
+  let mode = 'names';
+
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      mode = tab.dataset.mode;
+      input.style.display = mode === 'names' ? '' : 'none';
+      rangeWrap.style.display = mode === 'range' ? 'flex' : 'none';
+    });
+  });
+
+  document.getElementById('lottery-btn').addEventListener('click', () => {
+    if(spinning) return;
+    let names;
+    if(mode === 'names'){
+      names = input.value.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean);
+    } else {
+      const from = parseInt(fromIn.value);
+      const to = parseInt(toIn.value);
+      if(isNaN(from) || isNaN(to) || from > to) return;
+      names = [];
+      for(let i = from; i <= to; i++) names.push(String(i) + '號');
+    }
+    if(!names.length) return;
+    spinning = true;
+    result.style.color = 'var(--chalk-yellow)';
+    let count = 0;
+    const anim = setInterval(() => {
+      result.textContent = names[Math.floor(Math.random()*names.length)];
+      count++;
+      if(count >= 20){
+        clearInterval(anim);
+        result.textContent = names[Math.floor(Math.random()*names.length)];
+        result.style.color = 'var(--chalk-green)';
+        spinning = false;
+        for(let i=0;i<8;i++) spawnDust(result);
+      }
+    }, 80);
+  });
+
+  function spawnDust(el){
+    const r = el.getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'chalk-dust';
+    const sz = 4 + Math.random()*8;
+    d.style.cssText = `width:${sz}px;height:${sz}px;background:var(--chalk-yellow);left:${r.left+Math.random()*r.width}px;top:${r.top}px;`;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 900);
+  }
+})();
+
+// ═══ 畫筆 ═══
+(function(){
+  const toggle = document.getElementById('brush-toggle');
+  const panel = document.getElementById('brush-panel');
+  const canvas = document.getElementById('draw-canvas');
+  const ctx = canvas.getContext('2d');
+  let open = false, drawing = false, eraser = false;
+  let color = '#f0ede0', size = 4;
+  let lastX = 0, lastY = 0;
+
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  toggle.addEventListener('click', () => {
+    open = !open;
+    panel.classList.toggle('open', open);
+    canvas.classList.toggle('drawing-mode', open);
+    if(!open){
+      // 收縮：清除字跡 + 恢復游標
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      eraser = false;
+      document.getElementById('eraser-btn').style.color = '';
+    }
+  });
+
+  document.querySelectorAll('.brush-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      color = btn.dataset.color;
+      eraser = false;
+      document.getElementById('eraser-btn').style.color = '';
+    });
+  });
+
+  document.getElementById('brush-size').addEventListener('input', e => size = parseInt(e.target.value));
+  document.getElementById('eraser-btn').addEventListener('click', () => {
+    eraser = !eraser;
+    document.getElementById('eraser-btn').style.color = eraser ? 'var(--chalk-pink)' : '';
+  });
+  document.getElementById('clear-btn').addEventListener('click', () => ctx.clearRect(0,0,canvas.width,canvas.height));
+
+  function getPos(e){
+    if(e.touches) return {x:e.touches[0].clientX, y:e.touches[0].clientY};
+    return {x:e.clientX, y:e.clientY};
+  }
+  function start(e){ if(!open) return; drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; }
+  function draw(e){
+    if(!drawing || !open) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = eraser ? 'rgba(0,0,0,1)' : color;
+    ctx.lineWidth = eraser ? size*4 : size;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.globalCompositeOperation = eraser ? 'destination-out' : 'source-over';
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  }
+  function end(){ drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', draw, {passive:false});
+  canvas.addEventListener('touchend', end);
+})();
+
+// ═══ 右側工具卡收合 ═══
+document.querySelectorAll('.panel-right .tool-card').forEach(card => {
+  const header = card.querySelector('.tool-card-header');
+  header.addEventListener('click', () => card.classList.toggle('open'));
+});
+
+// ═══ 鍵盤左右切換最近的輪播 ═══
+document.addEventListener('keydown', e => {
+  if(e.target.tagName === 'INPUT') return;
+  let target = null;
+  document.querySelectorAll('.carousel').forEach(c => {
+    const r = c.getBoundingClientRect();
+    if(r.top < window.innerHeight*0.6 && r.bottom > window.innerHeight*0.2) target = c;
+  });
+  if(!target) return;
+  if(e.key === 'ArrowLeft') target.querySelector('.prev-btn').click();
+  if(e.key === 'ArrowRight') target.querySelector('.next-btn').click();
+});
+
+// ═══ 滾動高亮目前 KP ═══
+(function(){
+  const links = document.querySelectorAll('.kp-nav-link');
+  const sections = document.querySelectorAll('.key-point');
+  function update(){
+    let cur = sections[0].id;
+    sections.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if(r.top < 200) cur = s.id;
+    });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+cur));
+  }
+  window.addEventListener('scroll', update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺鐵公司安全教育訓練資料庫</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --board: #1a2a1a;
+  --board-dark: #111a11;
+  --chalk-white: #f0ede0;
+  --chalk-yellow: #f5e642;
+  --chalk-green: #7dde7d;
+  --chalk-orange: #ffb347;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--board);
+  color: var(--chalk-white);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.005) 3px, rgba(255,255,255,0.005) 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.banner {
+  background: var(--board-dark);
+  border-bottom: 3px solid var(--chalk-yellow);
+  padding: 18px 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.banner-title {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+  /* 將深藍 logo 重新著色為亮藍 (#88ccff)，加深陰影提升反差 */
+  filter: brightness(0) saturate(100%) invert(76%) sepia(46%) saturate(2127%) hue-rotate(180deg) brightness(101%) contrast(101%) drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+}
+
+@media (max-width: 600px) {
+  .banner-title { font-size: 1.4rem; gap: 10px; }
+  .brand-logo { height: 40px; }
+}
+
+.banner-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--chalk-orange);
+  margin-top: 4px;
+  letter-spacing: 0.25em;
+}
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-head {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  color: var(--chalk-yellow);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--chalk-yellow) 0, var(--chalk-yellow) 6px, transparent 6px, transparent 10px);
+  opacity: 0.5;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.unit-card {
+  background: rgba(0,0,0,0.25);
+  border: 2px solid rgba(240,237,224,0.18);
+  border-radius: 16px;
+  padding: 22px 22px 32px;
+  text-decoration: none;
+  color: var(--chalk-white);
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.unit-card.ready { cursor: pointer; }
+.unit-card.ready:hover {
+  transform: translateY(-4px);
+  border-color: var(--chalk-yellow);
+  box-shadow: 0 8px 24px rgba(245,230,66,0.15);
+}
+
+.unit-card.placeholder {
+  border-style: dashed;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.unit-num {
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  color: var(--chalk-orange);
+  letter-spacing: 0.25em;
+}
+
+.unit-name {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--chalk-white);
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  line-height: 1.35;
+}
+
+.unit-desc {
+  font-size: 0.85rem;
+  color: rgba(240,237,224,0.6);
+  line-height: 1.6;
+  flex: 1;
+  margin-top: 2px;
+}
+
+.unit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  color: var(--chalk-green);
+  border: 1.5px solid var(--chalk-green);
+  padding: 3px 10px;
+  border-radius: 14px;
+  align-self: flex-start;
+}
+
+.unit-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.unit-date {
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  color: rgba(240,237,224,0.55);
+  letter-spacing: 0.05em;
+}
+
+.unit-card.placeholder .unit-tag {
+  color: rgba(240,237,224,0.4);
+  border-color: rgba(240,237,224,0.25);
+}
+
+.unit-card.ready::after {
+  content: '→';
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  font-size: 1.5rem;
+  color: var(--chalk-yellow);
+  opacity: 0.7;
+}
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-title">
+    <img src="trc_logo.png" alt="臺鐵公司" class="brand-logo">
+    <span>臺鐵公司安全教育訓練資料庫</span>
+  </div>
+  <div class="banner-sub">TRC SAFETY TRAINING DATABASE</div>
+</header>
+
+<main class="main">
+  <div class="section-head">📚 教學單元</div>
+  <div class="unit-grid">
+
+    <a class="unit-card ready" href="dashboard-unit01.html">
+      <div class="unit-num">UNIT 01</div>
+      <div class="unit-name">公司政策與安全管理</div>
+      <div class="unit-desc">安全文化基石、SMS 架構與風險管理、核心營運流程與績效、114-117 策略行動方案。</div>
+      <div class="unit-tag-row">
+        <span class="unit-tag">已上線</span>
+        <span class="unit-date">上架日期：2026/5/8</span>
+      </div>
+    </a>
+
+    <div class="unit-card placeholder">
+      <div class="unit-num">UNIT 02</div>
+      <div class="unit-name">（未來單元）</div>
+      <span class="unit-tag">敬請期待</span>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
