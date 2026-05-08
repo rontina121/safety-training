@@ -1528,6 +1528,14 @@ document.querySelectorAll('.quiz-card').forEach((card, idx) => {
 });
 
 // ═══ 詞卡分類拖曳遊戲 ═══
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 document.querySelectorAll('.game-zone').forEach(zone => {
   const cards = zone.querySelectorAll('.game-card');
   const dropzones = zone.querySelectorAll('.game-dropzone');
@@ -1579,12 +1587,15 @@ document.querySelectorAll('.game-zone').forEach(zone => {
     cards.forEach(c => {
       c.classList.remove('placed','correct','revealed');
       c.draggable = true;
-      pool.appendChild(c);
     });
+    shuffleArr([...cards]).forEach(c => pool.appendChild(c));
     placed = 0;
     scoreEl.textContent = 0;
     completeMsg.classList.remove('show');
   });
+
+  // 頁面載入時初始洗牌
+  shuffleArr([...cards]).forEach(c => pool.appendChild(c));
 
   zone.querySelector('.game-reveal-btn').addEventListener('click', () => {
     cards.forEach(c => {
