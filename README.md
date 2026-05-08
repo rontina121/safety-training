@@ -2,7 +2,7 @@
 
 互動式員工安全教育訓練教材庫，採黑板粉筆風格 UI，整合教學簡報、互動遊戲、形成性評量與單元影片總覽。多單元持續擴充中。
 
-🔗 **線上 Demo**：[GitHub Pages 連結待部署後填入]
+🔗 **線上 Demo**：https://rontina121.github.io/safety-training/
 
 ---
 
